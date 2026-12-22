@@ -1,4 +1,3 @@
-import { TimesheetAlerts } from "@/components/layout/timesheet-alerts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -19,9 +18,9 @@ export const metadata: Metadata = { title: "Time approvals" };
 export const instant = false;
 
 const TABS: { id: InboxTab; label: string }[] = [
-  { id: "mine", label: "Waiting on me" },
-  { id: "others", label: "Waiting on others" },
-  { id: "done", label: "Done" },
+  { id: "mine", label: "To review" },
+  { id: "others", label: "With other reviewers" },
+  { id: "done", label: "Reviewed" },
 ];
 const SORTS: InboxSort[] = ["oldest", "newest", "employee", "week"];
 
@@ -83,13 +82,7 @@ export default async function ApprovalsPage({
 
   return (
     <>
-      <PageHeader
-        title="Time approvals"
-        description="Weekly timesheets that need your review, and where the others are."
-      />
-
-      {/* Resubmitted timesheets (and the manager's own approved or sent-back weeks) */}
-      <TimesheetAlerts />
+      <PageHeader title="Time approvals" />
 
       <nav aria-label="Approval lists">
         <ul className="glass m-0 inline-flex list-none flex-wrap gap-1 rounded-full p-1">

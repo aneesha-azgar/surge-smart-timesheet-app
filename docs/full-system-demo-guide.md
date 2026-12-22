@@ -71,8 +71,8 @@ Department Head) · **TEA** Ceylon Tea Traders Portal (Technology, PM SG-210,
 
 | ID | Name | Dept | Job title | System role | Projects | Reports to | Timesheet approved by | Demonstrates | Week to open |
 |---|---|---|---|---|---|---|---|---|---|
-| SG-201 | Anura Jayawardena | Executive Office | Chief Operating Officer | Department head | — | — | **Unresolved** (routing issue) | Senior reviewer inbox: HR head and Head of Technology waiting; Nadeesha approved (Done). Own week shows *Missing reviewer* | Approvals; own week 1 wk |
-| SG-002 | Ruwan Perera | Technology | Head of Technology | Department head | — | SG-201 | SG-201 | Final reviews, internal work, a PM's own hours, combined decision (Tharushi), overdue, routing issue in *Waiting on others* | Approvals; own week 6 wks |
+| SG-201 | Anura Jayawardena | Executive Office | Chief Operating Officer | Department head | — | — | **Unresolved** (routing issue) | Senior reviewer inbox: HR head and Head of Technology waiting; Nadeesha approved (Reviewed). Own week shows *Missing reviewer* | Approvals; own week 1 wk |
+| SG-002 | Ruwan Perera | Technology | Head of Technology | Department head | — | SG-201 | SG-201 | Final reviews, internal work, a PM's own hours, combined decision (Tharushi), overdue, routing issue in *With other reviewers* | Approvals; own week 6 wks |
 | SG-005 | Nadeesha Fernando | Design | Head of Design | Department head | PM: BRAND | SG-201 | SG-201 | Department Head who is also a PM; cross-department final review (Ishara) | Approvals; own week 6 wks (approved) |
 | SG-014 | Kavin Silve | Human Resources | Department Head of HR | Department head | — | SG-201 | SG-201 | HR head reviewing HR staff; own week to the senior reviewer | Approvals; own: 1 wk + this week (live) |
 | SG-204 | Chathura Rathnayake | IT Operations | Head of IT Operations | Department head | — | SG-201 | SG-201 | Reviews IT staff (Nuwan pending, Lahiru done) | Approvals |
@@ -80,7 +80,7 @@ Department Head) · **TEA** Ceylon Tea Traders Portal (Technology, PM SG-210,
 | SG-003 | Tharushi Silva | Technology | Project Manager | Project manager | PM: EDU; Business Analyst on FIT | SG-002 | FIT→SG-004; own EDU and internal→SG-002 | PM review privacy; PM working on another project; PM internal-only week | Approvals; own 5 and 6 wks |
 | SG-004 | Dinuka Abeysekara | Technology | Project Manager | Project manager | PM: FIT, CRM | SG-002 | SG-002 (own projects) | PM of several projects; same PM deciding two projects separately (Nimesha); own project hours | Approvals; own 5 wks |
 | SG-207 | Sanjeewa Kumara | Marketing | Marketing Project Manager | Project manager | PM: CAMP | SG-206 | SG-206 | PM of one project; cross-department reviewee (Ishara) | Approvals; own this week |
-| SG-001 | Dilini Wickramasinghe | Human Resources | HR Executive | HR | — | SG-014 | SG-014 | HR employee submission; **HR oversight** of routing issues (*Waiting on others*) | Own 6 wks; Approvals |
+| SG-001 | Dilini Wickramasinghe | Human Resources | HR Executive | HR | — | SG-014 | SG-014 | HR employee submission; **HR oversight** of routing issues (*With other reviewers*) | Own 6 wks; Approvals |
 | SG-203 | Malsha Gunasekara | Human Resources | HR Executive | HR | — | SG-014 | SG-014 | Approved (1 wk), returned for correction (2 wks), **live** draft (this week) | This week; 2 wks |
 | SG-014 / SG-205 | Imran Hashim (team seed) or Lahiru Bandara (demo, only if no IT admin exists) | IT Operations | System Administrator | IT admin | — | SG-204 | SG-204 | Admin account with **no** approval rights (no Time approvals item) | 1 wk (approved) |
 | SG-006 | Sachini Rajapaksha | Technology | Software Engineer | Employee | EDU (Frontend), CAMP (Frontend) | SG-002 | Tharushi / Sanjeewa, then SG-002 | Calendar (team-seed weeks), cross-department team | This week (draft) |
@@ -174,7 +174,7 @@ Run `npm run seed:demo -- --refresh --apply` first. Sign in from `/dev/sign-in`.
 11. **Kavin (SG-014)** → *Time approvals*: Malsha (fresh) and Dilini (overdue) → approve Malsha (or select it and use *Approve selected*).
 12. **Kavin** → *My timesheet* → submit his own week → *Waiting on Anura Jayawardena (Senior reviewer)*.
 13. **Anura (SG-201)** → Kavin's week → **Approve and finalize**. Show *Done* (Nadeesha) and his own week's *Missing reviewer* issue (unresolved decision).
-14. **Dilini (SG-001)** → *Time approvals* → *Waiting on others*: routing issues (Anura's week, Pasan's deactivated PM) as HR oversight.
+14. **Dilini (SG-001)** → *Time approvals* → *With other reviewers*: routing issues (Anura's week, Pasan's deactivated PM) as HR oversight.
 15. Notifications: any account's Calendar bell lists the approval notifications; each opens the review or the week.
 
 Extra stops if time allows: Nimesha's three-project week (Dinuka approves FIT and CRM separately), Ishara's cross-department week (Nadeesha), Lahiru (IT admin) has no *Time approvals* item, Hiruni's long day (excluded from bulk approval).
