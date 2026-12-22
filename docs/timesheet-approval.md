@@ -47,7 +47,7 @@ A recalled week is a draft again: it leaves the reviewers' inbox and sidebar cou
 
 | Screen | Where |
 |---|---|
-| 01 Approvals inbox | Sidebar **Time approvals** (`/approvals`) for reviewers only, badge = weeks waiting on you. Tabs *Waiting on me / Waiting on others / Done*, search, project, week, status, sort, clear filters, pages, bulk approval. |
+| 01 Approvals inbox | Sidebar **Time approvals** (`/approvals`) for reviewers only, badge = weeks waiting on you. Tabs *To review / With other reviewers / Reviewed*, search, project, week, status, sort, clear filters, pages, bulk approval. |
 | 02 PM review | `/approvals/<id>`: their project's entries in full (date, times, duration, title, description, source, edited/sent-back/corrected flags); other work as **daily totals only**; days over 10 h highlighted; approve per project or all; request changes; their decisions and history. |
 | 03 Department Head review | Same page, full view: project breakdown with PMs, statuses, approved hours and share of the week; internal hours; daily distribution; the week against My timesheet's existing 40 h target. Final approval is disabled (with the reason) until the steps before it are approved. Planned hours are not shown: no allocation data exists yet. |
 | 04 Employee progress | My timesheet: *Submit timesheet* asks first, then the page shows **Submitted** (or **Approved**) with **Recall** beside it while no reviewer has acted. Inside each submitted week: parallel project reviews, final review, who must act next, decisions with time and feedback. `?week=YYYY-MM-DD` opens a week (used by notifications). |
@@ -108,7 +108,7 @@ It adds weeks only where an employee has none, never touches existing timesheets
 | Dinuka Abeysekara (PM, FitPulse) | Pasan's single-project week (approval is final), Nimesha's resubmitted correction (version 2). |
 | Ruwan Perera (Head of Technology) | Kavindu's week ready for final review (project breakdown, PM statuses), Ravindu's overdue internal week, Dinuka's own project hours, Tharushi's week (EduTrack + final in one decision). |
 | Kavindu Jayasuriya (employee) | My timesheet: week with changes requested (correct, resubmit), partially approved weeks, progress tracker and history. |
-| Ruwan or Nadeesha, then Dilini Wickramasinghe (HR) | In My timesheet, an older week the team seed left *Submitted* → **Check routing** → *Missing reviewer* (no senior reviewer set). Dilini's inbox then shows it under *Waiting on others* (HR oversight). HR exception reviews appear when an exception rule is switched on. |
+| Ruwan or Nadeesha, then Dilini Wickramasinghe (HR) | In My timesheet, an older week the team seed left *Submitted* → **Check routing** → *Missing reviewer* (no senior reviewer set). Dilini's inbox then shows it under *With other reviewers* (HR oversight). HR exception reviews appear when an exception rule is switched on. |
 
 ## Tests
 

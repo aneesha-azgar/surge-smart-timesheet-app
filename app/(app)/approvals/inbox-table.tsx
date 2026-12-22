@@ -18,13 +18,13 @@ const CELL = "border-t border-row-line px-3 py-3 align-top text-sm";
 const HEAD = "text-sub px-3 py-3.5 text-left text-xs font-medium whitespace-nowrap";
 
 const EMPTY: Record<InboxTab, string> = {
-  mine: "Nothing is waiting on you",
-  others: "Nothing is waiting on others",
+  mine: "Nothing to review",
+  others: "Nothing is with other reviewers",
   done: "No finished reviews yet",
 };
 
 /**
- * The inbox list. In "Waiting on me", rows without warnings can be selected
+ * The inbox list. In "To review", rows without warnings can be selected
  * and approved together; the server checks each one again.
  */
 export function InboxTable({

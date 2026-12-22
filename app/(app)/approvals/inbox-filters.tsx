@@ -150,17 +150,17 @@ export function InboxFilters({
             options={[{ value: "", label: "All statuses" }, ...statuses]}
           />
         </label>
-        <label className="min-w-40 flex-[0_1_190px]">
+        <label className="min-w-40 flex-[0_1_180px]">
           <span className="sr-only">Sort by</span>
           <Select
             name="sort"
             value={values.sort}
             onValueChange={(value) => pick("sort", value)}
             options={[
-              { value: "oldest", label: "Oldest submitted first" },
-              { value: "newest", label: "Newest submitted first" },
-              { value: "employee", label: "Employee name" },
-              { value: "week", label: "Week, newest first" },
+              { value: "oldest", label: "Sort: Oldest first" },
+              { value: "newest", label: "Sort: Newest first" },
+              { value: "employee", label: "Sort: Name A–Z" },
+              { value: "week", label: "Sort: Latest week" },
             ]}
           />
         </label>
