@@ -13,7 +13,6 @@ export type NavIconName =
   | "dashboard"
   | "timesheet"
   | "projects"
-  | "insights"
   | "calendar"
   | "people"
   | "approvals"
@@ -95,12 +94,6 @@ export function buildNavConfig(
         label: "My projects",
         href: "/projects",
         icon: "projects",
-      },
-      {
-        id: "insights",
-        label: "Insights",
-        href: "/insights",
-        icon: "insights",
       },
       {
         id: "calendar",

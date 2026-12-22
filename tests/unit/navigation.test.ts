@@ -29,7 +29,6 @@ describe("getNavItems", () => {
       "dashboard",
       "timesheet",
       "projects",
-      "insights",
       "calendar",
     ]);
     expect(ids(nav.footer)).toEqual(["settings", "help"]);
@@ -42,7 +41,6 @@ describe("getNavItems", () => {
       "/dashboard",
       "/timesheet",
       "/projects",
-      "/insights",
       "/calendar",
     ]);
     expect(nav.footer.map((item) => item.href)).toEqual([
@@ -90,7 +88,6 @@ describe("People > Employees section", () => {
       "dashboard",
       "timesheet",
       "projects",
-      "insights",
       "calendar",
       "employees",
       "settings",
@@ -159,7 +156,6 @@ describe("Department section", () => {
       "dashboard",
       "timesheet",
       "projects",
-      "insights",
       "calendar",
       "department-projects",
       "settings",
@@ -196,7 +192,6 @@ describe("Time approvals", () => {
       "timesheet",
       "approvals",
       "projects",
-      "insights",
       "calendar",
     ]);
     expect(nav.main[2]).toMatchObject({ label: "Time approvals", href: "/approvals" });
