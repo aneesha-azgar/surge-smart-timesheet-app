@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: next-themes adds the theme class to <html>,
-    // and the text size script data-text-size, before React loads, so the
+    // and the text size script its zoom, before React loads, so the
     // server and browser markup differ on purpose.
     <html
       lang="en"

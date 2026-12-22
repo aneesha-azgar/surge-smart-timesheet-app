@@ -12,33 +12,19 @@ const HEADING_CLASS = "m-0 font-heading text-lg font-semibold text-ink";
 export default function SettingsPage() {
   return (
     <>
-      <PageHeader
-        title="Settings"
-        description="Appearance, accessibility and the tools connected to your timesheet."
-      />
+      <PageHeader title="Settings" />
 
       <section aria-labelledby="appearance-heading" className={SECTION_CLASS}>
-        <div className="flex flex-col gap-1">
-          <h2 id="appearance-heading" className={HEADING_CLASS}>
-            Appearance
-          </h2>
-          <p className="text-sub m-0 text-sm">
-            Choose light, dark, or follow your device.
-          </p>
-        </div>
+        <h2 id="appearance-heading" className={HEADING_CLASS}>
+          Appearance
+        </h2>
         <ThemePicker />
       </section>
 
       <section aria-labelledby="accessibility-heading" className={SECTION_CLASS}>
-        <div className="flex flex-col gap-1">
-          <h2 id="accessibility-heading" className={HEADING_CLASS}>
-            Accessibility
-          </h2>
-          <p className="text-sub m-0 text-sm">
-            Text size: makes everything in the app bigger. It is kept in this
-            browser.
-          </p>
-        </div>
+        <h2 id="accessibility-heading" className={HEADING_CLASS}>
+          Accessibility
+        </h2>
         <TextSizePicker />
       </section>
 

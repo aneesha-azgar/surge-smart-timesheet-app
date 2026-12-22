@@ -1,28 +1,39 @@
 /*
- * Settings > Accessibility > Text size. The choice is kept in this browser
- * (localStorage) and set as data-text-size on <html> before the page paints,
- * so everything in the app (text, spacing, pop-ups) is scaled together.
- * The scale for each size is in app/globals.css.
+ * Settings > Accessibility > Text size. The size is kept in this browser
+ * (localStorage) as a percentage and put on <html> as its zoom before the
+ * page paints, so everything in the app (text, spacing, pop-ups) is scaled
+ * together. The app's sizes are mostly in px, so zooming the whole page
+ * (like the browser's own zoom) works better than changing the font size.
  */
 
-export const TEXT_SIZES = [
-  { value: "default", label: "Default", hint: "100%" },
-  { value: "large", label: "Large", hint: "115%" },
-  { value: "larger", label: "Larger", hint: "130%" },
-] as const;
+/** The stops on the slider, in percent. 100 is the normal size. */
+export const TEXT_SIZE_STEPS = [100, 110, 120, 130, 140] as const;
 
-export type TextSize = (typeof TEXT_SIZES)[number]["value"];
+export const DEFAULT_TEXT_SIZE = 100;
+export const MIN_TEXT_SIZE = TEXT_SIZE_STEPS[0];
+export const MAX_TEXT_SIZE = TEXT_SIZE_STEPS[TEXT_SIZE_STEPS.length - 1];
+export const TEXT_SIZE_STEP = 10;
 
 export const TEXT_SIZE_KEY = "text-size";
 
-export function isTextSize(value: unknown): value is TextSize {
-  return TEXT_SIZES.some((size) => size.value === value);
+/** Sizes saved by the earlier Default / Large / Larger buttons */
+const OLD_NAMES: Record<string, number> = { large: 110, larger: 130 };
+
+/** A saved value as one of the stops, or the default */
+export function parseTextSize(value: string | null | undefined): number {
+  if (!value) return DEFAULT_TEXT_SIZE;
+  const size = OLD_NAMES[value] ?? Number(value);
+  return (TEXT_SIZE_STEPS as readonly number[]).includes(size)
+    ? size
+    : DEFAULT_TEXT_SIZE;
 }
 
 /**
  * Runs in <head> before anything is shown: puts the saved size on <html>.
  * Plain JavaScript in a string, because it runs before React loads.
  */
-export const TEXT_SIZE_SCRIPT = `try{var s=localStorage.getItem(${JSON.stringify(
+export const TEXT_SIZE_SCRIPT = `try{var v=localStorage.getItem(${JSON.stringify(
   TEXT_SIZE_KEY,
-)});if(s==="large"||s==="larger")document.documentElement.dataset.textSize=s}catch(e){}`;
+)});var o=${JSON.stringify(OLD_NAMES)};var n=o[v]||Number(v);if(${JSON.stringify(
+  TEXT_SIZE_STEPS.filter((step) => step !== DEFAULT_TEXT_SIZE),
+)}.indexOf(n)>-1)document.documentElement.style.zoom=String(n/100)}catch(e){}`;
