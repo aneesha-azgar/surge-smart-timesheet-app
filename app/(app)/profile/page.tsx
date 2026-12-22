@@ -104,8 +104,8 @@ export default async function ProfilePage() {
           <InfoIcon />
         </span>
         <p className="text-body m-0 min-w-0 flex-[1_1_320px] text-[13px]">
-          Your work details come from HR. If something is wrong, such as your
-          job title or department, ask HR to change it.
+          Your work details are managed by HR. To request a correction, please
+          contact the HR department.
         </p>
         {hrEmail && (
           <a

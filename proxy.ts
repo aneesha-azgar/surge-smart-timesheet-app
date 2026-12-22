@@ -32,7 +32,6 @@ export const config = {
     "/projects/:path*",
     "/it/:path*",
     "/timesheet/:path*",
-    "/insights/:path*",
     "/calendar/:path*",
     "/settings/:path*",
     "/profile/:path*",
