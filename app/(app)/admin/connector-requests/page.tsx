@@ -22,7 +22,7 @@ import { RequestList, type RequestCardData } from "./request-list";
 export const metadata: Metadata = { title: "Connector requests" };
 
 // IT admins only: the role is checked on every request (others are sent
-// to /dashboard), so this page can't be prerendered or instant
+// to /timesheet), so this page can't be prerendered or instant
 export const instant = false;
 
 /**

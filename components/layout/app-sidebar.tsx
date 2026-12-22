@@ -19,7 +19,7 @@ const DESKTOP_QUERY = "(min-width: 900px)";
 
 /**
  * Runs while the page's HTML is being read, before anything is drawn. The
- * server always sends the dashboard with the sidebar open; this closes it when
+ * server always sends My timesheet with the sidebar open; this closes it when
  * the person has already seen that, so a reload doesn't flash it open.
  */
 const CLOSE_IF_INTRO_SEEN = `try{if(sessionStorage.getItem("${NAV_INTRO_KEY}")!==null)document.currentScript.parentElement.dataset.sidebar="collapsed"}catch(e){}`;

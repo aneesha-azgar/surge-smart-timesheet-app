@@ -33,7 +33,7 @@ export const instant = false;
  * 2 and 5).
  * - The project's PM: sees them and asks IT for access
  * - Department Head of the project's department: sees them, read-only
- * - Team members go back to the team; anyone else to /dashboard
+ * - Team members go back to the team; anyone else to /timesheet
  */
 export default async function ProjectConnectionsPage({
   params,
@@ -55,7 +55,7 @@ export default async function ProjectConnectionsPage({
     redirect(
       getTeamPermissions(viewer, team).canView
         ? `/projects/${team.id}/team`
-        : "/dashboard",
+        : "/timesheet",
     );
   }
 

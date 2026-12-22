@@ -9,9 +9,9 @@ export function proxy(request: NextRequest) {
 
   if (pathname === "/sign-in") {
     // Signed-in visitors skip the sign-in page, unless they were sent back
-    // with an error (otherwise a stale cookie would loop them to /dashboard).
+    // with an error (otherwise a stale cookie would loop them to /timesheet).
     if (hasSessionCookie && !searchParams.has("error")) {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
+      return NextResponse.redirect(new URL("/timesheet", request.url));
     }
     return NextResponse.next();
   }

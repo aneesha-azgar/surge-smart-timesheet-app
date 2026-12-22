@@ -10,7 +10,6 @@ import type { SystemRole } from "@/generated/prisma/enums";
  */
 
 export type NavIconName =
-  | "dashboard"
   | "timesheet"
   | "projects"
   | "calendar"
@@ -68,12 +67,6 @@ export function buildNavConfig(
 
   return {
     main: [
-      {
-        id: "dashboard",
-        label: "Dashboard",
-        href: "/dashboard",
-        icon: "dashboard",
-      },
       {
         id: "timesheet",
         label: "My timesheet",

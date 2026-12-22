@@ -25,12 +25,7 @@ describe("getNavItems", () => {
   it.each(ALL_ROLES)("gives %s the employee menu in order", (role) => {
     const nav = getNavItems(role, config);
 
-    expect(ids(nav.main)).toEqual([
-      "dashboard",
-      "timesheet",
-      "projects",
-      "calendar",
-    ]);
+    expect(ids(nav.main)).toEqual(["timesheet", "projects", "calendar"]);
     expect(ids(nav.footer)).toEqual(["settings", "help"]);
   });
 
@@ -38,7 +33,6 @@ describe("getNavItems", () => {
     const nav = getNavItems(SystemRole.EMPLOYEE, config);
 
     expect(nav.main.map((item) => item.href)).toEqual([
-      "/dashboard",
       "/timesheet",
       "/projects",
       "/calendar",
@@ -62,7 +56,7 @@ describe("getNavItems", () => {
           id: "news",
           label: "News",
           href: "/news",
-          icon: "dashboard",
+          icon: "calendar",
           roles: [],
         },
       ],
@@ -85,7 +79,6 @@ describe("People > Employees section", () => {
     expect(ids(nav.sections[0].items)).toEqual(["employees"]);
     expect(nav.sections[0].items[0].href).toBe("/hr/employees");
     expect(ids(getAllNavItems(nav))).toEqual([
-      "dashboard",
       "timesheet",
       "projects",
       "calendar",
@@ -114,7 +107,7 @@ describe("People > Employees section", () => {
               id: "approvals",
               label: "Approvals",
               href: "/department/approvals",
-              icon: "dashboard",
+              icon: "approvals",
               roles: ["DEPARTMENT_HEAD"],
             },
             {
@@ -153,7 +146,6 @@ describe("Department section", () => {
     const nav = getNavItems(SystemRole.DEPARTMENT_HEAD, config);
 
     expect(ids(getAllNavItems(nav))).toEqual([
-      "dashboard",
       "timesheet",
       "projects",
       "calendar",
@@ -188,13 +180,12 @@ describe("Time approvals", () => {
     const nav = getNavItems(role, config, { reviewer: true });
 
     expect(ids(nav.main)).toEqual([
-      "dashboard",
       "timesheet",
       "approvals",
       "projects",
       "calendar",
     ]);
-    expect(nav.main[2]).toMatchObject({ label: "Time approvals", href: "/approvals" });
+    expect(nav.main[1]).toMatchObject({ label: "Time approvals", href: "/approvals" });
   });
 
   it.each(ALL_ROLES)("hides Time approvals from %s without reviews to do", (role) => {
@@ -243,7 +234,6 @@ describe("active menu item", () => {
   const items = getAllNavItems(config);
 
   it.each([
-    ["/dashboard", "dashboard"],
     ["/timesheet", "timesheet"],
     ["/timesheet/2026-12-14", "timesheet"],
     ["/projects", "projects"],
@@ -272,13 +262,13 @@ describe("active menu item", () => {
         id: "department",
         label: "Department",
         href: "/department",
-        icon: "dashboard",
+        icon: "projects",
       },
       {
         id: "approvals",
         label: "Approvals",
         href: "/department/approvals",
-        icon: "dashboard",
+        icon: "approvals",
       },
     ];
 

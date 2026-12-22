@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
-import { PageHeader } from "@/components/layout/page-header";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Dashboard" };
+// The old Dashboard placeholder. My timesheet is now the first page after
+// signing in, so old links to /dashboard go there.
+export const instant = false;
 
 export default function DashboardPage() {
-  return <PageHeader title="Dashboard" description="Your week at a glance." />;
+  redirect("/timesheet");
 }

@@ -33,7 +33,7 @@ export function MicrosoftSignInButton() {
     try {
       const { error } = await authClient.signIn.social({
         provider: "microsoft",
-        callbackURL: "/dashboard",
+        callbackURL: "/timesheet",
         errorCallbackURL: "/sign-in",
       });
       if (error) errorCode = error.code ?? "sign_in_failed";

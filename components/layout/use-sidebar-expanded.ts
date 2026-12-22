@@ -8,11 +8,11 @@ import {
   type RefObject,
 } from "react";
 
-/** sessionStorage key: set once the sidebar has been shown open on the dashboard */
+/** sessionStorage key: set once the sidebar has been shown open on My timesheet */
 export const NAV_INTRO_KEY = "surge-nav-intro-seen";
 export const HOVER_OPEN_DELAY = 150;
 
-const INTRO_PATH = "/dashboard";
+const INTRO_PATH = "/timesheet";
 
 /**
  * Whether the sidebar still has its one "open on arrival" to give. Remembered
@@ -66,7 +66,7 @@ const introAvailableOnServer = () => true;
 /**
  * Decides whether the desktop sidebar is open. It opens while the pointer is
  * over it (after a short delay), while keyboard focus is inside it, and on the
- * first visit to the dashboard in a browser session. Going to another page or
+ * first visit to My timesheet in a browser session. Going to another page or
  * pressing Escape closes it.
  *
  * Spread `sidebarProps` on the sidebar element that `sidebarRef` points to.

@@ -12,7 +12,7 @@ import { requireRole } from "@/lib/permissions";
 /*
  * GET /api/connectors/jira/connect: the "Connect company Jira" button on
  * Admin > Connector requests. IT admins only (anyone else goes to
- * /dashboard): employees never connect Jira themselves. Sends the IT admin
+ * /timesheet): employees never connect Jira themselves. Sends the IT admin
  * to Atlassian's consent page.
  */
 export async function GET(request: NextRequest) {
