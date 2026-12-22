@@ -31,7 +31,7 @@ export const instant = false;
  * - Department Head of the project's department: Add people and Remove
  * - The project's PM: sets each member's project role
  * - Team members: read-only
- * - Anyone else is sent to /dashboard
+ * - Anyone else is sent to /timesheet
  * The PM and the Department Head also get the Connections tab.
  */
 export default async function ProjectTeamPage({
@@ -47,7 +47,7 @@ export default async function ProjectTeamPage({
   if (!team) notFound();
 
   const permissions = getTeamPermissions(viewer, team);
-  if (!permissions.canView) redirect("/dashboard");
+  if (!permissions.canView) redirect("/timesheet");
 
   const showTabs = getConnectionsAccess(viewer, {
     departmentId: team.departmentId,

@@ -50,7 +50,7 @@ export async function requireEmployee() {
 
   if (!session) {
     // A leftover cookie (for example an expired session) gets ?error so
-    // proxy.ts doesn't bounce the visitor straight back to /dashboard.
+    // proxy.ts doesn't bounce the visitor straight back to /timesheet.
     const hasSessionCookie = getSessionCookie(await headers()) !== null;
     redirect(hasSessionCookie ? "/sign-in?error=session_expired" : "/sign-in");
   }
@@ -64,14 +64,14 @@ export async function requireEmployee() {
 
 /**
  * Use at the top of a role-only server page or action. Signed-out visitors go
- * to /sign-in, and people without one of `roles` go to /dashboard.
+ * to /sign-in, and people without one of `roles` go to /timesheet.
  * Call with no roles to allow any signed-in employee.
  */
 export async function requireRole(...roles: SystemRole[]) {
   const employee = await requireEmployee();
 
   if (roles.length > 0 && !roles.includes(employee.systemRole)) {
-    redirect("/dashboard");
+    redirect("/timesheet");
   }
 
   return employee;

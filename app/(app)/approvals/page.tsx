@@ -34,7 +34,7 @@ export default async function ApprovalsPage({
   const employee = await requireEmployee();
   // Only reviewers (by today's records, not by job title) have this page
   const { isReviewer } = await approvalNavInfo(employee);
-  if (!isReviewer) redirect("/dashboard");
+  if (!isReviewer) redirect("/timesheet");
 
   const params = await searchParams;
   const tabParam = firstParam(params.tab);

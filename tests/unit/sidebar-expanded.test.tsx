@@ -70,7 +70,7 @@ afterEach(() => {
 
 describe("hover", () => {
   it("opens after the delay and closes when the pointer leaves", () => {
-    open("/timesheet");
+    open("/calendar");
     expect(isOpen()).toBe(false);
 
     fireEvent.pointerEnter(sidebar());
@@ -84,7 +84,7 @@ describe("hover", () => {
   });
 
   it("stays closed when the pointer leaves before the delay is over", () => {
-    open("/timesheet");
+    open("/calendar");
     fireEvent.pointerEnter(sidebar());
     wait(HOVER_OPEN_DELAY - 1);
     fireEvent.pointerLeave(sidebar());
@@ -93,7 +93,7 @@ describe("hover", () => {
   });
 
   it("ignores taps on a touch screen", () => {
-    open("/timesheet");
+    open("/calendar");
     // jsdom has no PointerEvent, so set the type on a plain event
     const enter = new MouseEvent("pointerover", { bubbles: true });
     Object.defineProperty(enter, "pointerType", { value: "touch" });
@@ -105,7 +105,7 @@ describe("hover", () => {
 
 describe("keyboard focus", () => {
   it("opens when focus moves in, stays open inside, closes when it leaves", () => {
-    open("/timesheet");
+    open("/calendar");
     tabTo("Before");
     expect(isOpen()).toBe(false);
     tabTo("First");
@@ -117,7 +117,7 @@ describe("keyboard focus", () => {
   });
 
   it("does not open for focus that came from a mouse click", () => {
-    open("/timesheet");
+    open("/calendar");
     const first = screen.getByRole("button", { name: "First" });
     vi.spyOn(first, "matches").mockReturnValue(false); // not :focus-visible
     act(() => first.focus());
@@ -127,7 +127,7 @@ describe("keyboard focus", () => {
 
 describe("Escape", () => {
   it("closes it and keeps focus, and Tab moves on without reopening it", () => {
-    open("/timesheet");
+    open("/calendar");
     tabTo("First");
     pressEscape();
     expect(isOpen()).toBe(false);
@@ -143,7 +143,7 @@ describe("Escape", () => {
   });
 
   it("keeps it closed after switching to another window and back", () => {
-    open("/timesheet");
+    open("/calendar");
     tabTo("First");
     pressEscape();
 
@@ -157,7 +157,7 @@ describe("Escape", () => {
   });
 
   it("closes it while the pointer is over it", () => {
-    open("/timesheet");
+    open("/calendar");
     fireEvent.pointerEnter(sidebar());
     wait(HOVER_OPEN_DELAY);
     pressEscape();
@@ -165,7 +165,7 @@ describe("Escape", () => {
   });
 
   it("leaves it open when a menu inside used the key", () => {
-    open("/timesheet");
+    open("/calendar");
     tabTo("First");
     screen
       .getByRole("button", { name: "First" })
@@ -175,36 +175,36 @@ describe("Escape", () => {
   });
 });
 
-describe("first visit to the dashboard", () => {
-  it("is open in the server's HTML, on the dashboard only", () => {
-    expect(renderToString(<Sidebar pathname="/dashboard" />)).toContain(
+describe("first visit to My timesheet", () => {
+  it("is open in the server's HTML, on My timesheet only", () => {
+    expect(renderToString(<Sidebar pathname="/timesheet" />)).toContain(
       'data-open="true"',
     );
-    expect(renderToString(<Sidebar pathname="/timesheet" />)).toContain(
+    expect(renderToString(<Sidebar pathname="/projects" />)).toContain(
       'data-open="false"',
     );
   });
 
   it("starts open, and the next page load in the session starts closed", () => {
-    const first = open("/dashboard");
+    const first = open("/timesheet");
     expect(isOpen()).toBe(true);
     expect(window.sessionStorage.getItem(NAV_INTRO_KEY)).not.toBeNull();
 
     first.unmount();
-    open("/dashboard");
+    open("/timesheet");
     expect(isOpen()).toBe(false);
   });
 
   it("closes on going to another page and stays closed on return", () => {
-    const { goTo } = open("/dashboard");
-    goTo("/timesheet");
+    const { goTo } = open("/timesheet");
+    goTo("/projects");
     expect(isOpen()).toBe(false);
-    goTo("/dashboard");
+    goTo("/timesheet");
     expect(isOpen()).toBe(false);
   });
 
   it("closes on a press outside, but not inside", () => {
-    open("/dashboard");
+    open("/timesheet");
     fireEvent.pointerDown(screen.getByRole("button", { name: "First" }));
     expect(isOpen()).toBe(true);
     fireEvent.pointerDown(screen.getByRole("button", { name: "Page" }));
@@ -212,7 +212,7 @@ describe("first visit to the dashboard", () => {
   });
 
   it("stays open when the pointer passes over it and leaves", () => {
-    open("/dashboard");
+    open("/timesheet");
     fireEvent.pointerEnter(sidebar());
     wait(HOVER_OPEN_DELAY);
     fireEvent.pointerLeave(sidebar());
@@ -220,7 +220,7 @@ describe("first visit to the dashboard", () => {
   });
 
   it("closes on Escape", () => {
-    open("/dashboard");
+    open("/timesheet");
     pressEscape();
     expect(isOpen()).toBe(false);
   });
@@ -232,22 +232,22 @@ describe("first visit to the dashboard", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
 
-    const { goTo } = open("/dashboard");
+    const { goTo } = open("/timesheet");
     expect(isOpen()).toBe(true);
+    goTo("/projects");
     goTo("/timesheet");
-    goTo("/dashboard");
     expect(isOpen()).toBe(false);
   });
 });
 
 describe("going to another page", () => {
   it("closes under the pointer until it leaves and comes back", () => {
-    const { goTo } = open("/timesheet");
+    const { goTo } = open("/calendar");
     fireEvent.pointerEnter(sidebar());
     wait(HOVER_OPEN_DELAY);
     goTo("/projects");
     expect(isOpen()).toBe(false);
-    goTo("/timesheet");
+    goTo("/calendar");
     expect(isOpen()).toBe(false);
 
     fireEvent.pointerLeave(sidebar());
@@ -257,14 +257,14 @@ describe("going to another page", () => {
   });
 
   it("closes with focus inside", () => {
-    const { goTo } = open("/timesheet");
+    const { goTo } = open("/calendar");
     tabTo("First");
     goTo("/projects");
     expect(isOpen()).toBe(false);
   });
 
   it("cancels an opening that was still waiting", () => {
-    const { goTo } = open("/timesheet");
+    const { goTo } = open("/calendar");
     fireEvent.pointerEnter(sidebar());
     goTo("/projects");
     wait(1000);

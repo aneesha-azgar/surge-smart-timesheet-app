@@ -18,7 +18,7 @@ import {
 export const metadata: Metadata = { title: "Department projects" };
 
 // Department Heads only, checked on every request (others are sent to
-// /dashboard), so this page can't be prerendered or instant.
+// /timesheet), so this page can't be prerendered or instant.
 export const instant = false;
 
 export default async function DepartmentProjectsPage() {

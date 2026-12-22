@@ -6,7 +6,7 @@ import { auth } from "@/lib/auth";
 import { isDevLoginEnabled } from "@/lib/dev-login";
 import { prisma } from "@/lib/prisma";
 
-/** DEVELOPMENT ONLY: sign in as the chosen seeded employee, then open the dashboard. */
+/** DEVELOPMENT ONLY: sign in as the chosen seeded employee, then open My timesheet. */
 export async function signInAsEmployee(formData: FormData) {
   if (!isDevLoginEnabled()) notFound();
 
@@ -25,5 +25,5 @@ export async function signInAsEmployee(formData: FormData) {
     headers: await headers(),
   });
 
-  redirect("/dashboard");
+  redirect("/timesheet");
 }
