@@ -53,7 +53,6 @@ const NAV_ICON_PATHS: Record<NavIconName, ReactNode> = {
   projects: (
     <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
   ),
-  insights: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   calendar: (
     <>
       <rect x="3" y="5" width="18" height="16" rx="2" />
